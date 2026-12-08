@@ -1,0 +1,26 @@
+class Solution {
+public:
+    void nearlySorted(vector<int>& arr, int k) {
+
+        priority_queue<int, vector<int>, greater<int>> ans;
+
+        int index = 0;
+
+        for(int i = 0; i < arr.size(); i++) {
+
+            ans.push(arr[i]);
+
+            if(ans.size() > k) {
+                arr[index] = ans.top();
+                ans.pop();
+                index++;
+            }
+        }
+
+        while(!ans.empty()) {
+            arr[index] = ans.top();
+            ans.pop();
+            index++;
+        }
+    }
+};
